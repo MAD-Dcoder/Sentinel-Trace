@@ -1,0 +1,17 @@
+services:
+  sentinel-trace:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sentinel-trace-app
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./casos:/app/casos
+      - ./db:/app/db
+      - ./models:/app/models
+    environment:
+      SENTINEL_CASOS: /app/casos
+      SENTINEL_CONHECIMENTO: /app/db/conhecimento.db
+    restart: unless-stopped
